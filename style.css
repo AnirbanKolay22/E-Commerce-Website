@@ -1,0 +1,184 @@
+/* Custom styles for the Amazon-like theme */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #EAEDED;
+}
+.header {
+    background-color: #131921;
+}
+.search-button {
+    background-color: #FEBD69;
+}
+.search-button:hover {
+    background-color: #f3a847;
+}
+.cart-count {
+    background-color: #FF9900;
+    color: #131921;
+}
+.product-card button, .details-add-btn {
+    background-color: #FFD814;
+    border-color: #FCD21C;
+}
+.product-card button:hover, .details-add-btn:hover {
+    background-color: #f7ca00;
+}
+.checkout-btn, .place-order-btn {
+    background-color: #FFA41C;
+    border-color: #FF8F00;
+}
+.checkout-btn:hover, .place-order-btn:hover {
+    background-color: #fa9c0c;
+}
+.qty-btn {
+    background-color: #f0f2f2;
+    border: 1px solid #d5d9d9;
+}
+.qty-btn:hover {
+    background-color: #e3e6e6;
+}
+
+/* Simple toast notification for "Added to Cart" */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #232f3e;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    z-index: 100;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s linear;
+}
+#toast.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Search Suggestions Dropdown */
+#search-suggestions {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Position right below the header */
+    left: 0;
+    right: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: none;
+    z-index: 40; /* Below header (z-50) but above content */
+    max-height: 400px;
+    overflow-y: auto;
+}
+.suggestion-item {
+    padding: 10px 16px;
+    color: #131921;
+    cursor: pointer;
+}
+.suggestion-item:hover {
+    background-color: #f0f2f2;
+}
+
+/* Horizontal Scroll for Product Rows */
+.product-row-wrapper {
+    position: relative;
+}
+.product-row-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    padding-bottom: 16px; /* For scrollbar space */
+    scroll-behavior: smooth;
+}
+.product-row-container .product-card {
+    flex: 0 0 280px; /* Set a fixed width for items in a horizontal row */
+    max-width: 280px;
+}
+/* Hide scrollbar for a cleaner look */
+.product-row-container::-webkit-scrollbar {
+    display: none;
+}
+.product-row-container {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+/* Scroll Arrows */
+.scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 10;
+    display: none; /* Hidden by default */
+}
+.product-row-wrapper:hover .scroll-arrow {
+    display: flex; /* Show on hover */
+}
+.scroll-arrow.left {
+    left: -10px;
+}
+.scroll-arrow.right {
+    right: -10px;
+}
+.scroll-arrow:hover {
+    background-color: white;
+}
+
+/* Order Tracker Styles */
+.tracker-step {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    position: relative;
+}
+.tracker-step:last-child {
+    flex-grow: 0;
+}
+.tracker-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ddd;
+    border: 4px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+.tracker-line {
+    height: 4px;
+    background-color: #ddd;
+    flex-grow: 1;
+}
+.tracker-step.active .tracker-dot {
+    background-color: #f08804;
+    border-color: #f08804;
+}
+.tracker-step.active .tracker-line {
+    background-color: #f08804;
+}
+.tracker-step.active .tracker-label {
+    font-weight: 600;
+    color: #f08804;
+}
+/* NEW: Back button style */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 16px;
+    color: #007185;
+    text-decoration: none;
+    font-weight: 600;
+}
+.back-button:hover {
+    text-decoration: underline;
+    color: #C7511F;
+}
